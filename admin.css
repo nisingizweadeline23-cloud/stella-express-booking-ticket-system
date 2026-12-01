@@ -1,0 +1,424 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* LOGIN */
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #102b50;
+    padding: 20px;
+}
+
+.login-box {
+    width: 360px;
+    max-width: 100%;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 20px #0003;
+}
+
+.login-box h1 {
+    color: #102b50;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.login-box > p {
+    margin-bottom: 25px;
+    color: #777;
+}
+
+.login-box label,
+.password-box label {
+    display: block;
+    text-align: left;
+    margin: 12px 0 6px;
+    font-weight: bold;
+}
+
+.login-box input,
+.password-box input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.login-box button,
+.password-box button {
+    width: 100%;
+    padding: 12px;
+    background: #f2bd26;
+    color: #102b50;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.error {
+    color: red !important;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+/* HEADER */
+.topbar {
+    background: #102b50;
+    color: white;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.topbar h2 {
+    color: #f2bd26;
+}
+
+.topbar p {
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.top-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.top-actions button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.secondary-btn {
+    background: #f2bd26;
+    color: #102b50;
+}
+
+.logout-btn {
+    background: #e74c3c;
+    color: white;
+}
+
+/* LAYOUT */
+.layout {
+    display: flex;
+    min-height: calc(100vh - 75px);
+}
+
+.sidebar {
+    width: 230px;
+    flex-shrink: 0;
+    background: #17385f;
+    padding: 25px 15px;
+}
+
+.sidebar h3 {
+    color: #f2bd26;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+.nav-btn {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: #f2bd26;
+    color: #102b50;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.content-section h1 {
+    color: #102b50;
+    margin-bottom: 10px;
+}
+
+.content-section > p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* STATISTICS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 25px 0 35px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 9px;
+    border-left: 5px solid #f2bd26;
+    box-shadow: 0 2px 8px #0001;
+}
+
+.stat-card h3 {
+    color: #666;
+    font-size: 14px;
+}
+
+.stat-card p {
+    color: #102b50;
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* FORMS */
+.form-card {
+    background: white;
+    padding: 25px;
+    border-radius: 9px;
+    margin: 25px 0;
+    box-shadow: 0 2px 8px #0001;
+}
+
+.form-card h2 {
+    margin-bottom: 20px;
+    color: #102b50;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.form-grid label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.form-grid input,
+.form-grid select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.form-card button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    background: #f2bd26;
+    color: #102b50;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background: #777 !important;
+    color: white !important;
+}
+
+/* TABLES */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 8px;
+    margin: 20px 0 35px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th,
+td {
+    padding: 13px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: #17385f;
+    color: white;
+}
+
+tr:hover {
+    background: #f8f9fa;
+}
+
+.action-btn {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 4px;
+    margin: 3px;
+    cursor: pointer;
+    color: white;
+}
+
+.edit-btn {
+    background: #2878c8;
+}
+
+.delete-btn {
+    background: #d94343;
+}
+
+.paid-btn {
+    background: #229954;
+}
+
+.reject-btn {
+    background: #d94343;
+}
+
+.status {
+    font-weight: bold;
+}
+
+.status.paid {
+    color: green;
+}
+
+.status.pending {
+    color: #c58a00;
+}
+
+.status.cancelled {
+    color: red;
+}
+
+/* PASSWORD MODAL */
+.password-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: #0009;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.password-box {
+    width: 380px;
+    max-width: 100%;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.password-box h2 {
+    color: #102b50;
+    margin-bottom: 15px;
+}
+
+#passwordMessage {
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar h3 {
+        margin-bottom: 10px;
+    }
+
+    .nav-btn {
+        display: inline-block;
+        width: auto;
+        margin: 3px;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* BACK TO HOME */
+.home-link {
+    display: inline-block;
+    margin-top: 18px;
+    color: #102b50;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.home-link:hover {
+    text-decoration: underline;
+}
+
+.home-btn {
+    background: white;
+    color: #102b50;
+}

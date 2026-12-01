@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stella Express - Bus Booking</title>
+    <link rel="stylesheet" href="style.css">
+   
+</head>
+<body>
+
+<header class="header">
+    <div class="head">
+    <img src="images/stella logo.jpg"  height="200" width="200">
+    <div class="logo" onclick="showPage('home')">
+        <span>STELLA  EXPRESS</span> 
+        <small>BUS TICKET BOOKING</small>
+    </div>
+
+    
+    <img src="images/images (1).jpg"  width="200" height="200">
+    </div>
+     <nav style="font-weight: 200; font-size: x-large; text-align: center;justify-content: center;">
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('payment')">Passenger & Payment</button>
+        <button onclick="showPage('bookings')">My Bookings</button>
+        <button onclick="window.location.href='help.html'">help center</button>
+         <button onclick="showPage('contact')">Contact Us</button>
+        <button onclick="window.location.href='admin.html'">Admin</button>
+    </nav>
+</header>
+
+<div id="notification" class="notification"></div>
+
+<main class="container">
+
+    <!-- HOME / SEARCH DASHBOARD -->
+    <section id="home" class="page active">
+
+        <div class="hero">
+            <h1>Welcome to Stella Express</h1>
+            <p>Book your bus ticket easily, safely and quickly.</p>
+        </div>
+
+        <div class="card">
+            <h2>Search Available Buses</h2>
+
+            <form id="searchForm">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label for="departure">Departure:From</label>
+                        <select id="departure" required>
+                            <option value="">Choose departure</option>
+                            <option value="Kigali">Kigali</option>
+                            <option value="Huye">Huye</option>
+                            <option value="Musanze">Musanze</option>
+                            <option value="Rubavu">Rubavu</option>
+                            <option value="Kayonza">Kayonza</option>
+                            <option value="Rwamagana">Rwamagana</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="destination">Destination:To</label>
+                        <select id="destination" required>
+                            <option value="">Choose destination</option>
+                            <option value="Kigali">Kigali</option>
+                            <option value="Huye">Huye</option>
+                            <option value="Musanze">Musanze</option>
+                            <option value="Rubavu">Rubavu</option>
+                            <option value="Kayonza">Kayonza</option>
+                            <option value="Rwamagana">Rwamagana</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="travelDate">Travel Date</label>
+                        <input type="date" id="travelDate" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Search Buses
+                </button>
+
+            </form>
+        </div>
+
+        <div id="results" class="results"></div>
+
+    </section>
+
+
+    <!-- PASSENGER AND PAYMENT DASHBOARD -->
+    <section id="payment" class="page">
+
+        <div class="dashboard-heading">
+            <h1>Passenger & Payment Dashboard</h1>
+            <p>Complete your passenger information and payment details.</p>
+        </div>
+
+        <div class="two-column">
+
+            <!-- PASSENGER DETAILS -->
+            <div class="card">
+                <h2>1. Passenger Information</h2>
+
+                <form id="paymentForm">
+
+                    <label for="passengerName">Full Name</label>
+                    <input type="text" id="passengerName"
+                           placeholder="Enter your full name" required>
+
+                    <label for="passengerPhone">Phone Number</label>
+                    <input type="tel" id="passengerPhone"
+                           placeholder="Example: 0780000000" required>
+
+                    <label for="passengerEmail">Email Address</label>
+                    <input type="email" id="passengerEmail"
+                           placeholder="Enter your email address">
+
+                    <label for="seatCount">Number of Seats</label>
+                    <input type="number" id="seatCount" min="1" value="1" required>
+
+                    <h2 class="payment-title">2. Payment Information</h2>
+
+                    <label for="paymentMethod">Payment Method</label>
+                    <select id="paymentMethod" required>
+                        <option value="">Select payment method</option>
+                        <option value="MTN Mobile Money">MTN Mobile Money</option>
+                        <option value="Airtel Money">Airtel Money</option>
+                        <option value="Visa / Mastercard">bank</option>
+                    </select>
+
+                    <label for="paymentNumber">Payment Phone / Reference</label>
+                    <input type="text" id="paymentNumber"
+                           placeholder="Enter payment phone or reference" required>
+
+                    <div class="demo-note">
+                        This is a demonstration payment system. It does not
+                        transfer or verify real money.
+                    </div>
+
+                    <button type="submit" class="primary-btn full-btn">
+                        Confirm Booking
+                    </button>
+
+                    <button type="button" class="secondary-btn full-btn"
+                            onclick="showPage('home')">
+                        Back to Home
+                    </button>
+
+                </form>
+            </div>
+
+
+            <!-- BOOKING SUMMARY -->
+            <div class="card summary-card">
+                <h2>Booking Summary</h2>
+
+                <div id="selectedBus">
+                    <p>No bus selected yet.</p>
+                    <p>Go to Home and search for a bus first.</p>
+                </div>
+
+                <div class="total-box">
+                    <span>Total Amount</span>
+                    <strong id="totalAmount">RWF 0</strong>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MY BOOKINGS DASHBOARD -->
+    <section id="bookings" class="page">
+
+        <div class="card">
+            <h1>My Bookings</h1>
+            <p>View and manage your bus ticket bookings.</p>
+
+            <div id="bookingList"></div>
+
+            <button class="secondary-btn"
+                    onclick="showPage('home')">
+                Back to Home
+            </button>
+        </div>
+
+    </section>
+
+
+<!-- WHY CHOOSE US -->
+<section class="why-section">
+
+    <h2>Why Choose Stella Express?</h2>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <i class="fa-solid fa-ticket"></i>
+            <h3>Easy Booking</h3>
+            <p>Book your tickets in a few simple steps.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-clock"></i>
+            <h3>Save Time</h3>
+            <p>Search for buses and travel information easily.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-headset"></i>
+            <h3>Customer Support</h3>
+            <p>Get assistance when you need help.</p>
+        </div>
+
+    </div>
+
+</section>
+    <!-- CONTACT PAGE -->
+   
+
+<!-- FOOTER -->
+<footer id="contact">
+
+    <div class="footer-container">
+
+        <div class="footer-about">
+
+            <h2>
+                <i class="fa-solid fa-bus"></i>
+                STELLA EXPRESS
+            </h2>
+
+            <p>
+                Your trusted partner for easy and convenient
+                bus ticket booking.
+            </p>
+
+            <p>Travel Smart, Travel with Stella.</p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h3>Quick Links</h3>
+
+            <a href="#home">Home</a>
+            <a href="#search">Search Buses</a>
+            <a href="#bookings">My Bookings</a>
+            <a href="help.html">Help Center</a>
+             <a href="#contact">contact</a>
+            <a href="admin.html">Admin</a>
+
+        </div>
+
+
+        <div class="footer-contact">
+
+            <h3>Contact Us</h3>
+
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                Rwanda
+            </p>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                your@email.com
+            </p>
+
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                Your phone number
+            </p>
+
+        </div>
+
+
+        <div class="footer-social">
+
+            <h3>Follow Us</h3>
+
+            <div class="social-icons">
+
+                <a href="https://wa.me/250XXXXXXXXX"
+                   target="_blank" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+
+                <a href="https://www.facebook.com/"
+                   target="_blank" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook"></i>
+                </a>
+
+                <a href="mailto:your@email.com"
+                   aria-label="Email">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            &copy; 2026 Stella Express.
+            All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+<script src="index.js"></script>
+</body>
+</html>

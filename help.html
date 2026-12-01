@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Help Center | Stella Express</title>
+
+    <link rel="stylesheet" href="help.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+
+    <h2 class="logo">
+        <i class="fa-solid fa-bus"></i>
+        STELLA EXPRESS
+    </h2>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#search">Search Buses</a>
+        <a href="index.html#bookings">My Bookings</a>
+        <a href="index.html#contact">Contact </a>
+        <a href="help.html" class="active">Help Center</a>
+        <a href="admin.html">Admin</a>
+        
+    </nav>
+
+</header>
+
+
+<!-- HELP HERO -->
+<section class="help-hero">
+
+    <h1>How Can We Help You?</h1>
+
+    <p>
+        Welcome to Stella Express Support Center.
+        Find answers and get assistance with your journey.
+    </p>
+
+    <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input type="text"
+        id="helpSearch"
+        placeholder="Search for help...">
+    </div>
+
+</section>
+
+
+<!-- HELP TOPICS -->
+<section class="container">
+
+    <h2>Browse Help Topics</h2>
+
+    <div class="topics">
+
+        <div class="topic">
+            <i class="fa-solid fa-ticket"></i>
+            <h3>Booking Help</h3>
+            <p>Learn how to book your bus ticket.</p>
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-credit-card"></i>
+            <h3>Payment Help</h3>
+            <p>Get assistance with payment problems.</p>
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-calendar-xmark"></i>
+            <h3>Cancellation</h3>
+            <p>Get information about cancelling tickets.</p>
+        </div>
+
+       
+
+    </div>
+
+
+    <!-- FAQ -->
+    <section class="section-card">
+
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+
+            <button class="faq-question">
+                How can I book a bus ticket?
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <p class="faq-answer">
+                Visit the Home page, select your departure,
+                destination and travel date. Click Search Buses,
+                choose your preferred bus and complete the booking form.
+            </p>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <button class="faq-question">
+                How can I get my ticket?
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <p class="faq-answer">
+                After creating your booking, visit My Bookings
+                to view and download your ticket.
+            </p>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <button class="faq-question">
+                What should I do if payment fails?
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <p class="faq-answer">
+                Check your payment information. If the problem
+                continues, contact our customer support team.
+            </p>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <button class="faq-question">
+                Can I cancel my booking?
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <p class="faq-answer">
+                Contact customer support to learn about
+                cancellation procedures and applicable policies.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- COMPLAINT FORM -->
+    <section class="section-card complaint-section">
+
+        <h2>
+            <i class="fa-solid fa-headset"></i>
+            Submit a Complaint
+        </h2>
+
+        <p>
+            Having a problem? Complete this form
+            and send your complaint to Stella Agent.
+        </p>
+
+        <form id="complaintForm">
+
+            <label>Full Name</label>
+            <input type="text" id="customerName"
+            placeholder="Enter your full name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="customerEmail"
+            placeholder="Enter your email" required>
+
+            <label>Booking ID (Optional)</label>
+            <input type="text" id="bookingId"
+            placeholder="Enter your booking ID">
+
+            <label>Complaint Category</label>
+
+            <select id="complaintCategory" required>
+                <option value="">Select category</option>
+                <option>Payment Problem</option>
+                <option>Booking Problem</option>
+                <option>Missing Ticket</option>
+                <option>Incorrect Information</option>
+                <option>Other</option>
+            </select>
+
+            <label>Describe Your Problem</label>
+
+            <textarea id="complaintMessage"
+            rows="5"
+            placeholder="Write your complaint here..."
+            required></textarea>
+
+            <button type="submit">
+                <i class="fa-solid fa-paper-plane"></i>
+                Submit Complaint
+            </button>
+
+        </form>
+
+        <div id="complaintResult"></div>
+
+
+    </section>
+
+
+</section>
+
+
+<!-- FOOTER -->
+<footer id="contact">
+
+    <div class="footer-container">
+
+        <div class="footer-about">
+
+            <h2>
+                <i class="fa-solid fa-bus"></i>
+                STELLA EXPRESS
+            </h2>
+
+            <p>
+                Your trusted partner for easy and convenient
+                bus ticket booking.
+            </p>
+
+            <p>Travel Smart, Travel with Stella.</p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h3>Quick Links</h3>
+
+            <a href="#home">Home</a>
+            <a href="#search">Search Buses</a>
+            <a href="#bookings">My Bookings</a>
+            <a href="help.html">Help Center</a>
+             <a href="#contact">contact</a>
+            <a href="admin.html">Admin</a>
+
+        </div>
+
+
+        <div class="footer-contact">
+
+            <h3>Contact Us</h3>
+
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                Rwanda
+            </p>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                your@email.com
+            </p>
+
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                Your phone number
+            </p>
+
+        </div>
+
+
+        <div class="footer-social">
+
+            <h3>Follow Us</h3>
+
+            <div class="social-icons">
+
+                <a href="https://wa.me/250XXXXXXXXX"
+                   target="_blank" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+
+                <a href="https://www.facebook.com/"
+                   target="_blank" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook"></i>
+                </a>
+
+                <a href="mailto:your@email.com"
+                   aria-label="Email">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            &copy; 2026 Stella Express.
+            All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script src="help.js"></script>
+
+</body>
+</html>

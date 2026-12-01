@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stella Express - Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- ADMIN LOGIN -->
+    <div id="loginScreen" class="login-screen">
+        <form id="loginForm" class="login-box">
+            <h1>STELLA EXPRESS</h1>
+            <p>Admin Login</p>
+
+            <label for="adminPassword">Admin Password</label>
+            <input type="password" id="adminPassword"
+                   placeholder="Enter password" required>
+
+            <button type="submit">Login</button>
+            <p id="loginError" class="error"></p>
+            <a href="index.html" class="home-link">&larr; Back to Home</a>
+        </form>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="dashboard" hidden>
+
+        <header class="topbar">
+            <div>
+                <h2>STELLA EXPRESS</h2>
+                <p>Admin Management System</p>
+            </div>
+
+            <div class="top-actions">
+                <button type="button" class="home-btn"
+                        onclick="window.location.href='index.html'">
+                    &larr; Back to Home
+                </button>
+                <button id="changePasswordButton" class="secondary-btn">
+                    Change Password
+                </button>
+                <button id="logoutButton" class="logout-btn">
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <div class="layout">
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <h3>ADMIN MENU</h3>
+
+                <button class="nav-btn active" data-section="overview">
+                    Dashboard
+                </button>
+
+                <button class="nav-btn" data-section="buses">
+                    Manage Buses
+                </button>
+
+                <button class="nav-btn" data-section="bookings">
+                    Bookings & Payments
+                </button>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <main class="main-content">
+
+                <!-- OVERVIEW -->
+                <section id="overview" class="content-section">
+                    <h1>Dashboard Overview</h1>
+                    <p>Welcome to Stella Express Administration.</p>
+
+                    <div class="stats">
+                        <div class="stat-card">
+                            <h3>Total Buses</h3>
+                            <p id="totalBuses">0</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <h3>Total Bookings</h3>
+                            <p id="totalBookings">0</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <h3>Available Seats</h3>
+                            <p id="availableSeats">0</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <h3>Paid Bookings</h3>
+                            <p id="paidBookings">0</p>
+                        </div>
+                    </div>
+
+                    <h2>Recent Bookings</h2>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Route</th>
+                                    <th>Travel Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentBookings"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- MANAGE BUSES -->
+                <section id="buses" class="content-section" hidden>
+                    <h1>Manage Buses</h1>
+                    <p>Add, edit or remove buses and their schedules.</p>
+
+                    <form id="busForm" class="form-card">
+                        <h2 id="busFormTitle">Add New Bus</h2>
+
+                        <input type="hidden" id="busId">
+
+                        <div class="form-grid">
+                            <div>
+                                <label for="busName">Bus Name</label>
+                                <input type="text" id="busName"
+                                       placeholder="e.g. Stella Express" required>
+                            </div>
+
+                            <div>
+                                <label for="departure">Departure</label>
+                                <select id="departure" required>
+                                    <option value="">Select departure</option>
+                                    <option>Kigali</option>
+                                    <option>Huye</option>
+                                    <option>Musanze</option>
+                                    <option>Rubavu</option>
+                                    <option>Kayonza</option>
+                                    <option>Rwamagana</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="destination">Destination</label>
+                                <select id="destination" required>
+                                    <option value="">Select destination</option>
+                                    <option>Kigali</option>
+                                    <option>Huye</option>
+                                    <option>Musanze</option>
+                                    <option>Rubavu</option>
+                                    <option>Kayonza</option>
+                                    <option>Rwamagana</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="travelTime">Departure Time</label>
+                                <input type="time" id="travelTime" required>
+                            </div>
+
+                            <div>
+                                <label for="busDate">Travel Date</label>
+                                <input type="date" id="busDate" required>
+                            </div>
+
+                            <div>
+                                <label for="busPrice">Price (RWF)</label>
+                                <input type="number" id="busPrice"
+                                       min="1" placeholder="5000" required>
+                            </div>
+
+                            <div>
+                                <label for="busCapacity">Total Seats</label>
+                                <input type="number" id="busCapacity"
+                                       min="1" placeholder="50" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="saveBusButton">
+                            Add Bus
+                        </button>
+                        <button type="button" id="cancelEditButton"
+                                class="cancel-btn" hidden>
+                            Cancel Edit
+                        </button>
+                    </form>
+
+                    <h2>Available Buses</h2>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Bus</th>
+                                    <th>Route</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Price</th>
+                                    <th>Seats</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="busTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- BOOKINGS -->
+                <section id="bookings" class="content-section" hidden>
+                    <h1>Bookings & Payments</h1>
+                    <p>View customer bookings and manage payment status.</p>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Phone</th>
+                                    <th>Route</th>
+                                    <th>Date</th>
+                                    <th>Seats</th>
+                                    <th>Amount</th>
+                                    <th>Payment</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- CHANGE PASSWORD MODAL -->
+    <div id="passwordModal" class="password-modal" hidden>
+        <form id="passwordForm" class="password-box">
+            <h2>Change Admin Password</h2>
+
+            <label for="currentPassword">Current Password</label>
+            <input type="password" id="currentPassword" required>
+
+            <label for="newPassword">New Password</label>
+            <input type="password" id="newPassword" required>
+
+            <label for="confirmPassword">Confirm New Password</label>
+            <input type="password" id="confirmPassword" required>
+
+            <p id="passwordMessage"></p>
+
+            <button type="submit">Save Password</button>
+            <button type="button" id="closePassword"
+                    class="cancel-btn">Cancel</button>
+        </form>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
